@@ -1,0 +1,72 @@
+name: Build Quetta Liquid Patches
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Verify (.mpp)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Download official uBlock Origin 1.78.2 CRX
+        run: |
+          mkdir -p patches/src/main/resources
+          curl -fsSL -o patches/src/main/resources/ublock_origin.crx \
+            "https://github.com/gorhill/uBlock/releases/download/1.78.2/uBlock0_1.78.2.chromium.crx"
+          sha256sum patches/src/main/resources/ublock_origin.crx
+          ls -lh patches/src/main/resources/ublock_origin.crx
+
+      - name: Build patches & generate patches-list.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
+        run: ./gradlew :patches:generatePatchesList :patches:buildAndroid --no-daemon
+
+      - name: Show built artifacts
+        run: ls -lh patches/build/libs/
+
+      - name: Upload .mpp artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quetta-liquid-patches
+          path: |
+            patches/build/libs/patches-*.mpp
+            patches-list.json
+
+      - name: Publish signed GitHub Release (when MORPHE_SIGNING_KEY secret is set)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
+        run: |
+          if [ -z "$(printf '%s' "$MORPHE_SIGNING_KEY" | tr -d '[:space:]')" ]; then
+            echo "::notice::MORPHE_SIGNING_KEY secret not set yet — skipping GitHub Release publication. Download the compiled artifact above or add MORPHE_SIGNING_KEY to publish a signed release for Morphe Manager."
+            exit 0
+          fi
+          VER="$(grep '^version' gradle.properties | cut -d'=' -f2 | tr -d '[:space:]')"
+          MPP="$(ls patches/build/libs/patches-*.mpp | grep -v sources | grep -v javadoc | head -n1)"
+          TAG="v${VER}"
+          gh release view "$TAG" >/dev/null 2>&1 \
+            && gh release upload "$TAG" "$MPP" --clobber \
+            || gh release create "$TAG" "$MPP" --title "Quetta Liquid Patches $TAG" --notes "Automated signed build for Quetta Browser 2.2.8 (net.quetta.browser.official)."

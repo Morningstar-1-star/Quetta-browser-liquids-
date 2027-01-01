@@ -1,0 +1,23 @@
+Attribution & Naming Notice
+===========================
+
+Quetta Liquid Patches is an independent patch bundle compatible with Morphe
+(https://morphe.software). It is NOT affiliated with, authored by, or endorsed
+by the Morphe project or Quetta Networks Limited.
+
+Base Gradle scaffold and verified Quetta 2.2.8 privacy/cleanup/player patches
+(RemoveAnalyticsPatch, RemoveDebugInfoPatch, RemoveDefaultBrowserMenuPromoPatch,
+RemoveRateUsPopupPatch, RemoveSplashLogoPatch, CloneAppPatch, AccumulateSeekPatch,
+DisablePlayerVerticalSlidersPatch, SeekGesturePatch) are reused under GPL-3.0 from
+Sevoni/quetta-official-patches (https://github.com/Sevoni/quetta-official-patches).
+
+Liquid Glass optical architecture is informed by:
+- shayann07/liquidglass (displacement-first AGSL/SkSL optical spec)
+- EnesCevikdogan/LiquidMusic (zero-Compose Android Framework RenderNode/AGSL approach)
+- sudarshanmg/liquid-glass (pointer-reactive specular lighting)
+- iyinchao/liquid-glass-studio (superellipse SDF geometry)
+- GetStream/awesome-liquid-glass (jello spring feel)
+- abhi0-tech/kraken-liquidglass (floating toolbar overlay pattern)
+
+Ad blocker CRX bundled at CI build time from:
+- gorhill/uBlock v1.78.2 (https://github.com/gorhill/uBlock)
