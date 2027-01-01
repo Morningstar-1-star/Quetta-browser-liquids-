@@ -1,0 +1,469 @@
+{
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "1.0.0",
+  "patches": [
+    {
+      "name": "Accumulate double-tap seek",
+      "description": "Repeated double-taps on the left/right side of the built-in video players accumulate like YouTube (10 s, 20 s, 30 s... shown in a translucent counter on the tapped side instead of the static '10' icon) and reset to 10 s after a 1 second pause or when the direction changes.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Quetta bundled extensions",
+      "description": "Prevents Quetta's bundled q30_from_quetta.crx and q30_from_translator.crx from auto-installing on clean installs, cutting background scripts running on <all_urls>.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Clone app",
+      "description": "Changes the application ID, custom permission names, provider authorities and task affinities so the patched Quetta can be installed alongside the original app. The clone gets its own fresh profile (bookmarks, logins and settings are not shared with the original installation).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "packageName",
+          "title": "Package name",
+          "description": "New application ID of the cloned app. Must be a valid Android package name, different from net.quetta.browser.official. Every clone installed side by side needs its own package name.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "net.quetta.browser.liquid",
+          "values": {
+            "Default (net.quetta.browser.liquid)": "net.quetta.browser.liquid"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Disable player brightness/volume swipes",
+      "description": "Vertical swipes on the left/right side of both built-in video players no longer change screen brightness or media volume. Horizontal swipe seeking and double-tap seeking are kept.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Quetta Email Mask & Cloud",
+      "description": "Disables Quetta Email Mask popups/OTP autofill and hides Quetta Cloud / Sync & Account views in Settings (toggleable live in Liquid Studio).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Liquid Glass UI & Studio",
+      "description": "Adds a Safari-style floating Liquid Glass search/address bar pill (AGSL RuntimeShader squircle refraction, RGB chromatic dispersion, specular rim, jello touch physics, and hybrid PixelCopy live backdrop on Android 13+ with frosted fallbacks on Android 10–12), matching glass menus/sheets/settings, and the in-app Quetta Liquid Studio control panel (long-press the pill or tap Liquid Studio in Settings).",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Neutralize Quetta 2.2.8 native endpoints",
+      "description": "Performs same-length RFC 2606 .invalid replacement in lib/*.so for Quetta 2.2.8 telemetry and test hosts (including online-sentry.quetta.work and bcp.quetta.net) while leaving component/ad-block updates working by default.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "blockFaviconProxy",
+          "title": "Block favicon proxy (f.quetta.net)",
+          "description": "Prevents Quetta from querying f.quetta.net with visited URLs for icons. May leave some shortcut/extension icons blank.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        },
+        {
+          "key": "blockStartPageSuggestions",
+          "title": "Block start-page suggestions (qt.quetta.net)",
+          "description": "Disables remote popular sites, wallpapers, and search suggestions from qt.quetta.net.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
+    },
+    {
+      "name": "Remove About settings",
+      "description": "Prevents AboutChromeSettings from populating and pairs with Liquid Glass UI to hide R.id.about and R.id.aboutPageLayout in Quetta Settings.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Show Reader feature",
+      "description": "Disables the Show Reader / reader-mode toggle and probe so pages and menus stay lighter. Paired with Liquid Glass UI, reader menu items (cmShowReader, autoReaderContainer) are hidden automatically.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove debug info",
+      "description": "Disables remote page debugging (DevTools server and DevTools screen), the hidden developer preference screen and removes the 'Debug web pages' permission.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove default browser promo from menu",
+      "description": "Removes the default-browser promo from the 3-dot menu: the 'Set Quetta As Default Browser' banner in Quetta's bottom-sheet menu and the 'Make Quetta default' row in the Chromium-style app menu. The 'Set Quetta As Default Browser' item in Settings is kept.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove rate us popup",
+      "description": "Disables the automatic 'Enjoy Quetta?' 5-star rating popup that appears on the start page. The manual 'Rate Us' item in settings keeps working.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove splash logo",
+      "description": "Replaces the Quetta logo shown by the Android 12+ splash screen on launch with a fully transparent image.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove trackers and analytics",
+      "description": "Disables Quetta analytics (Mixpanel / Firebase), crash reporting (Sentry / Crashlytics) and Java-side Chromium metrics, sets the Firebase collection opt-out flags and removes the Firebase Messaging / GMS measurement manifest components.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Replace ad blocker with uBlock Origin",
+      "description": "Disables Quetta's bundled extensions and built-in ad-blocker switch, bundles the official gorhill/uBlock v1.78.2 CRX (downloaded & SHA-256 verified during CI build), and queues it for installation via Quetta's native extension loader on launch. Can also be re-triggered from Liquid Studio.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Video trim downloader & Telegram storage",
+      "description": "Intercepts media streams (m3u8/mp4/mkv/webm) to offer a WhatsApp-style Trim & Download studio powered by Quetta's built-in FFmpegBridge (-ss/-to stream copy without downloading the full movie) and direct Telegram Channel uploads via your own Bot Token & Chat ID configured in Liquid Studio.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "net.quetta.browser.official",
+          "name": "Quetta Browser",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E8454F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.8",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
+}
